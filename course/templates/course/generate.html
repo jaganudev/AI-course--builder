@@ -1,0 +1,23 @@
+{% extends "course/base.html" %}
+
+{% block title %}Generate - AI Course Builder{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg p-4">
+    <h2 class="mb-3">Generate Course Topic Content</h2>
+    <form method="get" action="{% url 'generate_content' %}">
+        <div class="mb-3">
+            <label for="topic" class="form-label">Enter Topic</label>
+            <input type="text" id="topic" name="topic" class="form-control" placeholder="e.g. Inheritance" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Generate</button>
+    </form>
+</div>
+
+{% if content %}
+<div class="card shadow-lg p-4 mt-4">
+    <h3>Generated Content for: <strong>{{ topic }}</strong></h3>
+    <p style="white-space: pre-line;">{{ content }}</p>
+</div>
+{% endif %}
+{% endblock %}
